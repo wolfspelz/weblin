@@ -12,6 +12,7 @@ This rule takes precedence over every other instruction in this file and over th
 - Purpose: a shared, written understanding of the current architecture before it is changed.
 
 ## Commits
+- **Never commit or push in any of the four repos (n3qExt, nine3q, docs, review) or in this root repo without an explicit instruction from the user in the current request.** An earlier instruction does not carry over to later changes.
 - Do NOT add "Co-Authored-By: Claude" to commit messages
 - Keep commit messages short: max 2 lines
 - Do not ask whether to commit or push; never offer it as a next step. The user says when to commit or push.
