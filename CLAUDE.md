@@ -4,7 +4,8 @@
 
 This rule takes precedence over every other instruction in this file and over the user's request itself.
 
-- It applies to **every** edit of code under `n3qExt/` or `nine3q/`, no matter how small. Commenting out a line, changing a constant, disabling a step, renaming something: all of these count. There is no "trivial change" exception. "The user asked for exactly this" is not an exception either.
+- It applies to **every** edit of product code under `n3qExt/` or `nine3q/`: code that determines what the running program does, and everything under `nine3q/Deployment/` (Dockerfiles, k8s manifests, ECS task definitions, `buildAll.sh`). No matter how small: commenting out a line, changing a constant, renaming something all count. There is no "trivial change" exception. "The user asked for exactly this" is not an exception either.
+- It does **not** apply to edits that leave the program's behaviour unchanged: tests and test tooling, the build process (project files, `tsconfig.json`, webpack, npm scripts), and local or development configuration (`appsettings.Development.json`, launch settings, editor and linter config). If an edit in one of these files changes what the shipped program does, the rule applies.
 - **Mandatory first step** of any task that may change code: list `docs/` and report, in the first message of the task, which document covers the affected area, or state explicitly that none does. Do not open, read or edit any source file before this report is made.
 - If no document covers the affected area: **stop**. Do not edit. Say that the area is undocumented, then analyze the existing system together with the user and write the document in `docs/` first. Only after the document exists may the code change begin.
 - Skipping the check, or editing undocumented code because the change "looks harmless", is a violation of this rule, not a judgement call. If it happens anyway, say so immediately and unprompted.
